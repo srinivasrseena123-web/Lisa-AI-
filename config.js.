@@ -1,0 +1,2 @@
+
+window.LISA_API_BASE = 'https://lisa-app-production-d1016928.up.railway.app';
