@@ -83,6 +83,9 @@ if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.d
 <div id="viewer" class="viewer" hidden><img alt=""><div class="viewer-acts"><a class="btn" target="_blank" rel="noopener noreferrer">Download</a><button class="btn ghostbtn">Close</button></div></div>
 <div id="toast" class="toast" role="status"></div>
 <script src="config.js"></script>
+<script>
+window.__API_BASE__ = window.LISA_API_BASE || location.origin;
+</script>
 <script src="app.js?v=8"></script>
 <script data-pplx-inline-edit>
 (function () {
