@@ -169,3 +169,4 @@ def storage():
   chats=c.execute('SELECT COUNT(*) n FROM chats').fetchone()['n']; projects=c.execute('SELECT COUNT(*) n FROM projects').fetchone()['n']; images=c.execute('SELECT COUNT(*) n FROM images').fetchone()['n']; cb=c.execute('SELECT COALESCE(SUM(LENGTH(messages)),0) n FROM chats').fetchone()['n']
  ib=sum(p.stat().st_size for p in IMAGE_DIR.glob('*.png'))
  return {'chats':chats,'projects':projects,'images':images,'chat_bytes':cb,'image_bytes':ib}
+    app.mount("/", StaticFiles(directory=str(ROOT), html=True), name="website")
