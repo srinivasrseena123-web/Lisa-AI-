@@ -17,6 +17,7 @@ IMAGE_MODEL=os.getenv('OPENROUTER_IMAGE_MODEL','google/gemini-3.1-flash-image')
 OR_URL='https://openrouter.ai/api/v1'
 app=FastAPI(title='Lisa AI backend',version='1.0.0')
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 @app.get('/')
 def home():
     return FileResponse(ROOT / 'index.html')
