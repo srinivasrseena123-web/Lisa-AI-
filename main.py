@@ -16,6 +16,10 @@ CHAT_MODEL=os.getenv('OPENROUTER_CHAT_MODEL','openai/gpt-4.1-mini')
 IMAGE_MODEL=os.getenv('OPENROUTER_IMAGE_MODEL','google/gemini-3.1-flash-image')
 OR_URL='https://openrouter.ai/api/v1'
 app=FastAPI(title='Lisa AI backend',version='1.0.0')
+from fastapi.responses import FileResponse
+@app.get('/')
+def home():
+    return FileResponse(ROOT / 'index.html')
 app.add_middleware(CORSMiddleware,allow_origins=['*'],allow_methods=['*'],allow_headers=['*'])
 
 def db():
